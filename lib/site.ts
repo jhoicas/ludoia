@@ -12,6 +12,7 @@ export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || "";
  * Datos del responsable del tratamiento (Ley 1581, art. 12; Decreto 1377, art. 13).
  * Se muestran en las páginas legales solo cuando están completos aquí.
  */
+// TODO antes de publicar: razón social, NIT y dirección.
 export const LEGAL = {
   name: "Ludoia",
   taxId: "",
