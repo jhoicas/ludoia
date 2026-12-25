@@ -53,3 +53,6 @@ desktop.ini
 *.log
 .cache/
 .turbo/
+
+# Datos de interesados (personales, nunca al repositorio)
+data/
