@@ -1,3 +1,43 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-cream-light text-navy font-sans text-[1.0625rem] leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold text-balance; letter-spacing: -0.02em; line-height: 1.05; overflow-wrap: anywhere; hyphens: manual; }
+  :focus-visible { outline: 3px solid #FFB21A; outline-offset: 3px; border-radius: 4px; }
+  .on-light :focus-visible, .on-light:focus-visible { outline-color: #142342; }
+  ::selection { background: #FFB21A; color: #142342; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8; }
+  .h-display { font-size: clamp(2.6rem, 6.2vw, 5.25rem); line-height: 0.98; letter-spacing: -0.035em; }
+  .h-page { font-size: clamp(2.05rem, 0.9rem + 5vw, 4.25rem); line-height: 1; letter-spacing: -0.03em; }
+  .h-section { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+  .btn { @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-xl px-6 py-3 text-center font-semibold transition-colors; }
+  .btn-accent { @apply btn bg-saffron text-navy hover:bg-saffron-dark; }
+  .btn-navy { @apply btn bg-navy text-cream hover:bg-navy-deep; }
+  .btn-line { @apply btn border-2 border-current hover:bg-navy/5; }
+  .link { @apply font-semibold underline decoration-saffron decoration-[3px] underline-offset-4 hover:decoration-current; }
+  .field { @apply w-full rounded-lg border-2 border-navy/25 bg-white px-4 py-3 text-navy placeholder:text-navy-soft focus:border-navy focus:outline-none focus-visible:outline-none; }
+}
+
+/* Los cuatro cuadros del logo: de su arco a su puesto en cada fila. */
+.sq {
+  position: absolute; left: 0; top: 0; width: 3.5rem; height: 3.5rem; margin: -1.75rem;
+  border-radius: 27%; background: #FFB21A; z-index: 2;
+  transform: translate(var(--ax), var(--ay)) rotate(var(--ar));
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.settled .sq { transform: translate(1.75rem, var(--ty)) rotate(0) scale(0.36); }
+.swap > * { grid-area: 1 / 1; transition: opacity 0.35s, transform 0.35s; }
+.swap > :last-child { opacity: 0; transform: translateY(0.5rem); }
+.settled .swap > :first-child { opacity: 0; transform: translateY(-0.5rem); }
+.settled .swap > :last-child { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; }
+}

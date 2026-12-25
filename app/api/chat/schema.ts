@@ -1,16 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-// Función básica para eliminar tags HTML
-const stripHtml = (html: string) => html.replace(/<[^>]*>?/gm, '');
+const clean = (max: number) =>
+  z.string().transform((s) => s.replace(/<[^>]*>?/g, "").trim()).pipe(z.string().min(1).max(max));
 
 export const ChatRequestSchema = z.object({
-  message: z.string()
-    .min(1, "El mensaje no puede estar vacío")
-    .max(500, "El mensaje es demasiado largo")
-    .transform((val) => stripHtml(val)) // Sanea HTML
-    .refine((val) => !/[<>{}\\]/.test(val), {
-      message: "Caracteres no permitidos",
-    }),
+  message: clean(500),
+  language: z.enum(["es", "en"]).default("es"),
+  history: z
+    .array(z.object({ role: z.enum(["user", "assistant"]), content: clean(2000) }))
+    .max(10)
+    .default([]),
 });
-
-export type ChatRequest = z.infer<typeof ChatRequestSchema>;
