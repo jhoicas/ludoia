@@ -1,30 +1,16 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { ARTICLES } from "@/content/articles";
+import { LANGS, pathOf, ROUTES } from "@/lib/routes";
+import { alternates } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://ludoia.com',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: 'https://agendador.ludoia.com',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://systemtravels.app',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://stock.ludoia.com',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-  ];
+  return ROUTES.flatMap((route) =>
+    LANGS.map((lang) => ({
+      url: SITE_URL + pathOf(route, lang),
+      // Solo donde conocemos la fecha real de cambio: una fecha falsa le resta crédito al sitemap.
+      ...(route.type === "article" && { lastModified: ARTICLES.find((a) => a.id === route.id)!.published }),
+      alternates: { languages: alternates(route) },
+    })),
+  );
 }

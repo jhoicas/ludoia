@@ -1,0 +1,42 @@
+# Ludoia
+
+> Custom software engineering firm based in Colombia (UTC-5). Builds web applications, integrations and applied AI for companies in Colombia, the United States and Europe. Clients own 100% of the source code. Site in Spanish and English.
+
+Facts:
+- A 15-minute intro call is free. The architecture diagnosis costs US$60, deducted from the project if it goes ahead.
+- Preliminary ranges: informational site US$1,500-3,500; first version of a system US$4,500-10,000; platform with integrations US$11,000-25,000; critical or multi-site system from US$28,000.
+- SystemTravels and Agendador are in production with real customers. StockIA is Ludoia's own product, at the demo stage.
+- Ludoia does not hold SOC 2 or ISO/IEC 27001 certification.
+- The company is named after Luis Dorney, the founder's father.
+- Contact: sales@ludoia.com, WhatsApp +57 322 552 5998
+
+## Services
+- [Custom software development](https://ludoia.com/en/services/custom-software-development): web apps, portals and mobile apps built around one company's process
+- [Product discovery](https://ludoia.com/en/services/product-discovery): scope, architecture and prototype before coding
+- [Architecture audit](https://ludoia.com/en/services/architecture-audit): code, security and cloud cost review, technical due diligence
+- [Modernization and integrations](https://ludoia.com/en/services/modernization-and-integrations): legacy migration and API integrations
+- [Cloud and DevOps](https://ludoia.com/en/services/cloud-and-devops): AWS and Azure automation, monitoring, backups
+- [Applied AI](https://ludoia.com/en/services/applied-ai): assistants, document classification, automation
+- [Support and maintenance](https://ludoia.com/en/services/support-and-maintenance): monthly support for production software
+
+## Case studies
+- [SystemTravels](https://ludoia.com/en/case-studies/systemtravels): travel agency management platform
+- [Agendador](https://ludoia.com/en/case-studies/agendador): bookings, reminders and calendar sync
+- [StockIA](https://ludoia.com/en/case-studies/stockia): multi-warehouse inventory demo
+
+## Guides
+- [What custom software costs when you build it in Colombia](https://ludoia.com/en/insights/custom-software-development-cost-colombia)
+- [Excel or custom software](https://ludoia.com/en/insights/excel-vs-custom-software)
+- [How to choose a software development company](https://ludoia.com/en/insights/how-to-choose-a-software-development-company)
+
+## Company
+- [About](https://ludoia.com/en/about)
+- [Trust: IP, NDA and data protection](https://ludoia.com/en/trust)
+- [Estimator](https://ludoia.com/en/estimator)
+- [Book a call](https://ludoia.com/en/book-a-call)
+
+## Español
+- [Inicio](https://ludoia.com/es)
+- [Servicios](https://ludoia.com/es/servicios)
+- [Casos](https://ludoia.com/es/casos)
+- [Cuánto cuesta un software a la medida en Colombia](https://ludoia.com/es/recursos/cuanto-cuesta-un-software-a-la-medida-en-colombia)

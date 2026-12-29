@@ -102,7 +102,9 @@ npm ci
 npm run build
 ```
 
-Next.js está configurado con `output: 'standalone'`, así que la build generará una carpeta `.next/standalone` con todo lo necesario para ejecutar.
+Antes de compilar, crea `/var/www/ludoia/.env.local` a partir de `.env.example` y completa al menos `ANTHROPIC_API_KEY`. Las variables que empiezan por `NEXT_PUBLIC_` se aplican al compilar: si las cambias, repite `npm run build`.
+
+Los interesados se guardan en `/var/www/ludoia/data/leads`. Esa carpeta contiene datos personales, no está en Git y no se pierde con `git pull`: inclúyela en los respaldos del servidor.
 
 ### 3.6 Probar la app en el servidor
 
@@ -198,6 +200,8 @@ npm run build
 pm2 restart ludoia
 ```
 
+Si algo sale mal, vuelve a la versión anterior con `git checkout <commit>`, `npm ci`, `npm run build` y `pm2 restart ludoia`.
+
 Puedes automatizar esto con un **script de deploy** (ver más abajo) o con **GitHub Actions**.
 
 ---
@@ -225,6 +229,3 @@ ssh $SERVER "cd $APP_DIR && git pull && npm ci && npm run build && pm2 restart l
 
 Reemplaza `TU_IP` por la IP de tu Droplet. Así con un solo comando actualizas la página en ludoia.com.
 
----
-
-Si quieres, el siguiente paso puede ser: (1) añadir un `deploy.sh` o `deploy.ps1` al repo, o (2) un flujo de **GitHub Actions** que haga el deploy al hacer push a `main`.
